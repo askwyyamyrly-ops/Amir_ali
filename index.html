@@ -1,757 +1,110 @@
-DOCTYPE html>
+from pathlib import Path
+p = Path("/mnt/data/class_arcade_20.html")
+html = r'''<!doctype html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#0a0a0c">
-<meta name="description" content="Amin Nikaee CrossFit | برنامه تمرینی، رکوردها و مدیریت حرفه‌ای ورزشکاران">
-<title>Amin Nikaee CrossFit</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>CLASS ARCADE 20</title>
 <style>
-:root{--bg:#09090b;--panel:#141418;--panel2:#1b1b21;--red:#e32636;--red2:#ff4352;--white:#f7f7f8;--muted:#a4a4ad;--line:#2b2b32;--green:#42c98b;--gold:#e9b44c;--radius:18px;--shadow:0 18px 55px #0008}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:88px}
-body{margin:0;background:var(--bg);color:var(--white);font-family:"Vazirmatn",Tahoma,sans-serif;line-height:1.8}
-button,input,select,textarea{font:inherit}
-button{cursor:pointer}
-a{color:inherit;text-decoration:none}
-img{max-width:100%;display:block}
-.container{width:min(1160px,92%);margin:auto}
-.topbar{position:sticky;top:0;z-index:50;background:#09090beF;border-bottom:1px solid #ffffff12;backdrop-filter:blur(16px)}
-.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
-.brand{display:flex;align-items:center;gap:11px;font-weight:900;letter-spacing:.3px}
-.brand-mark{width:43px;height:43px;border-radius:13px;background:linear-gradient(145deg,var(--red2),#9d0718);display:grid;place-items:center;font-size:23px;box-shadow:0 7px 24px #e3263644}
-.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:2px;line-height:1.2}
-.navlinks{display:flex;align-items:center;gap:23px;color:#d5d5da;font-size:13px}
-.navlinks a:hover{color:var(--red2)}
-.btn{border:0;border-radius:12px;padding:11px 18px;font-weight:800;transition:.2s;display:inline-flex;align-items:center;justify-content:center;gap:8px}
-.btn-red{background:var(--red);color:white;box-shadow:0 8px 25px #e3263630}
-.btn-red:hover{background:var(--red2);transform:translateY(-2px)}
-.btn-dark{background:#24242b;color:white;border:1px solid #ffffff16}
-.btn-dark:hover{background:#303039}
-.btn-outline{background:transparent;border:1px solid #ffffff35;color:white}
-.btn-small{padding:7px 11px;font-size:12px;border-radius:9px}
-.menu-toggle{display:none;background:none;border:1px solid var(--line);color:white;border-radius:10px;padding:8px 12px;font-size:20px}
-.hero{min-height:620px;display:grid;align-items:center;position:relative;overflow:hidden;background:linear-gradient(90deg,#08080bf2 5%,#08080bd9 48%,#08080b55),url("https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1900&q=85") center/cover}
-.hero:after{content:"";position:absolute;inset:auto 0 0;height:130px;background:linear-gradient(transparent,var(--bg))}
-.hero-content{position:relative;z-index:1;padding:95px 0 120px;max-width:700px}
-.eyebrow{color:var(--red2);font-size:12px;font-weight:900;letter-spacing:3px;text-transform:uppercase}
-.hero h1{font-size:clamp(42px,7vw,82px);line-height:1.15;margin:18px 0;font-weight:900;letter-spacing:-2px}
-.hero h1 span{color:var(--red)}
-.hero p{color:#d0d0d5;max-width:570px;font-size:17px}
-.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
-.hero-stats{display:flex;gap:32px;margin-top:50px;flex-wrap:wrap}
-.stat strong{display:block;font-size:24px;color:white}
-.stat span{font-size:12px;color:var(--muted)}
-.section{padding:82px 0}
-.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:30px}
-.section-head h2{font-size:clamp(27px,4vw,42px);line-height:1.3;margin:8px 0}
-.section-head p{color:var(--muted);margin:0;max-width:520px;font-size:14px}
-.kicker{color:var(--red2);font-size:12px;font-weight:900;letter-spacing:2px}
-.grid{display:grid;gap:18px}
-.grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}
-.grid-2{grid-template-columns:repeat(2,minmax(0,1fr))}
-.card{background:linear-gradient(145deg,#19191f,#111115);border:1px solid #ffffff12;border-radius:var(--radius);padding:24px;box-shadow:var(--shadow)}
-.card h3{margin:0 0 10px;font-size:19px}
-.card p{color:var(--muted);font-size:14px;margin:0}
-.feature-icon{width:48px;height:48px;border-radius:14px;background:#e326361c;color:var(--red2);display:grid;place-items:center;font-size:24px;margin-bottom:17px}
-.about-wrap{display:grid;grid-template-columns:1fr 1fr;gap:42px;align-items:center}
-.about-image{min-height:430px;border-radius:24px;background:url("https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=1100&q=85") center/cover;position:relative;overflow:hidden}
-.about-image:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#0008,transparent 60%)}
-.about-tag{position:absolute;z-index:1;bottom:22px;right:22px;background:var(--red);padding:12px 17px;border-radius:12px;font-weight:900}
-.checks{padding:0;list-style:none;margin:22px 0}
-.checks li{margin:9px 0;color:#dedee2}
-.checks li:before{content:"✓";color:var(--red2);font-weight:900;margin-left:10px}
-.calc{max-width:760px;margin:auto;background:linear-gradient(145deg,#1b1b22,#111115);border:1px solid #ffffff17;border-radius:24px;padding:30px;box-shadow:var(--shadow)}
-.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.field{display:flex;flex-direction:column;gap:7px;margin-bottom:13px}
-.field label{font-size:13px;color:#d9d9df;font-weight:700}
-.field input,.field select,.field textarea{width:100%;background:#0b0b0f;border:1px solid #34343d;border-radius:11px;color:white;padding:12px 13px;outline:none;min-width:0}
-.field textarea{min-height:115px;resize:vertical}
-.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--red);box-shadow:0 0 0 3px #e326361c}
-.result{margin-top:18px;background:#0c0c10;border:1px solid #ffffff15;border-radius:16px;padding:20px;text-align:center}
-.result strong{font-size:clamp(36px,7vw,58px);line-height:1.3;color:var(--red2);display:block}
-.result span{color:var(--muted);font-size:13px}
-.gallery{display:grid;grid-template-columns:1.2fr 1fr 1fr;grid-template-rows:210px 210px;gap:14px}
-.gallery div{border-radius:17px;background-size:cover;background-position:center;overflow:hidden;position:relative}
-.gallery div:after{content:"CROSSFIT";position:absolute;bottom:13px;right:15px;font-size:12px;font-weight:900;letter-spacing:2px;text-shadow:0 2px 8px #000}
-.gallery div:first-child{grid-row:span 2;background-image:url("https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=900&q=80")}
-.gallery div:nth-child(2){background-image:url("https://images.unsplash.com/photo-1534258936925-c58bed479fcb?auto=format&fit=crop&w=800&q=80")}
-.gallery div:nth-child(3){background-image:url("https://images.unsplash.com/photo-1517963879433-6ad2b056d712?auto=format&fit=crop&w=800&q=80")}
-.gallery div:nth-child(4){background-image:url("https://images.unsplash.com/photo-1546483875-ad9014c88eba?auto=format&fit=crop&w=800&q=80")}
-.contact-band{background:linear-gradient(110deg,#b80e20,#ed2c3d);border-radius:24px;padding:35px;display:flex;justify-content:space-between;align-items:center;gap:20px}
-.contact-band h2{margin:0;font-size:28px}
-.contact-band p{margin:5px 0 0;color:#ffe2e5;font-size:14px}
-.contact-band .btn{background:white;color:#b70f20}
-.contact-info{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.info-line{display:flex;gap:13px;align-items:flex-start}
-.info-line b{display:block}
-.info-line span{font-size:13px;color:var(--muted)}
-footer{border-top:1px solid #ffffff12;padding:28px 0;color:var(--muted);font-size:12px}
-.footer-inner{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
-.hidden{display:none!important}
-.panel-section{background:#0e0e12;border-top:1px solid #ffffff12;border-bottom:1px solid #ffffff12}
-.panel-box{background:#15151b;border:1px solid #ffffff15;border-radius:18px;padding:22px;margin:18px 0}
-.panel-title{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}
-.panel-title h3{margin:0}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
-.tab{background:#24242c;border:1px solid #ffffff14;color:#ddd;padding:8px 13px;border-radius:10px;font-size:12px}
-.tab.active{background:var(--red);color:white;border-color:var(--red)}
-.table-wrap{overflow-x:auto}
-table{width:100%;border-collapse:collapse;min-width:560px;font-size:13px}
-th,td{padding:12px 10px;border-bottom:1px solid #ffffff12;text-align:right;vertical-align:middle}
-th{color:#aaa;font-weight:700}
-td{color:#eee}
-.pill{display:inline-block;border-radius:50px;padding:3px 9px;font-size:11px;background:#ffffff12;color:#ddd}
-.level-beginner{background:#7773}.level-intermediate{background:#2876c333;color:#83bdff}.level-advanced{background:#d99a2433;color:#f3c86e}.level-elite{background:#e3263633;color:#ff7b86}
-.notice{padding:12px 14px;border-radius:11px;background:#25252d;color:#cfcfd6;font-size:12px;margin:12px 0}
-.notice.error{background:#6c1720;color:#ffe1e4}
-.notice.success{background:#123c2c;color:#baf2d5}
-.actions{display:flex;gap:7px;flex-wrap:wrap}
-.empty{color:var(--muted);text-align:center;padding:25px;font-size:13px}
-.auth-card{max-width:500px;margin:20px auto}
-.auth-switch{display:flex;gap:8px;margin-bottom:15px}
-.auth-switch button{flex:1}
-.small-muted{font-size:11px;color:var(--muted)}
-#progressChart{width:100%;max-height:280px}
-.mobile-nav{display:none}
-@media(max-width:850px){.navlinks{display:none;position:absolute;top:76px;right:0;left:0;background:#101015;padding:18px 5%;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch}.navlinks.open{display:flex}.menu-toggle{display:block}.nav>.btn{display:none}.about-wrap{grid-template-columns:1fr}.about-image{min-height:310px}.grid-3{grid-template-columns:1fr 1fr}.gallery{grid-template-rows:170px 170px}.section{padding:62px 0}}
-@media(max-width:560px){.hero{min-height:600px}.hero-content{padding:75px 0 100px}.hero h1{letter-spacing:-1px}.hero p{font-size:14px}.hero-stats{gap:20px}.grid-3,.grid-2,.form-grid,.contact-info{grid-template-columns:1fr}.section-head{display:block}.gallery{grid-template-columns:1fr 1fr;grid-template-rows:160px 160px 160px}.gallery div:first-child{grid-row:span 2}.contact-band{display:block;padding:25px}.contact-band .btn{margin-top:16px}.calc{padding:18px}.card{padding:19px}.brand{font-size:13px}}
-</style>
-</head>
+:root{--bg:#080d18;--panel:#111b2d;--line:#263854;--cyan:#54e5ff;--pink:#ff4d91;--gold:#ffd166;--muted:#9eb0ca}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#1d3556 0,#080d18 58%);color:#f4f8ff;font-family:system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+header{max-width:1180px;margin:auto;padding:22px 18px 12px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{font-size:clamp(22px,4vw,36px);font-weight:1000;letter-spacing:1px}.logo span{color:var(--cyan)}.tag{color:var(--muted);font-size:12px}
+main{max-width:1180px;margin:auto;padding:12px 18px 40px}.hero{background:linear-gradient(120deg,#142b47,#11182b 65%,#281b3c);border:1px solid #2b4566;border-radius:22px;padding:22px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;box-shadow:0 20px 60px #0005}
+.hero h1{margin:0 0 7px;font-size:clamp(23px,4vw,34px)}.hero p{margin:0;color:#b8c8dd}.stats{display:flex;gap:9px;flex-wrap:wrap}.stat{background:#07111f99;border:1px solid #314763;border-radius:14px;padding:10px 14px;text-align:center;min-width:88px}.stat b{display:block;color:var(--gold);font-size:19px}.stat small{color:var(--muted)}
+.section-title{display:flex;justify-content:space-between;align-items:center;margin:24px 2px 13px}.section-title h2{font-size:18px;margin:0}.section-title span{font-size:12px;color:var(--muted)}
+.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}
+.game{border:1px solid var(--line);border-radius:16px;padding:14px;background:linear-gradient(145deg,#17243a,#0d1524);color:white;text-align:right;cursor:pointer;min-height:112px;transition:.18s;position:relative;overflow:hidden}
+.game:hover{transform:translateY(-3px);border-color:var(--cyan);box-shadow:0 9px 28px #00cfff20}.game .emoji{font-size:28px;display:block;margin-bottom:8px}.game b{font-size:14px}.game small{display:block;color:var(--muted);margin-top:4px;font-size:11px}
+.game:after{content:"";position:absolute;width:60px;height:60px;border-radius:50%;background:#54e5ff0a;left:-18px;bottom:-24px}
+#stage{display:none;background:#0b1321;border:1px solid #314763;border-radius:20px;overflow:hidden;box-shadow:0 24px 70px #0008}
+.toolbar{padding:12px 15px;display:flex;align-items:center;justify-content:space-between;gap:10px;background:#111c2e;border-bottom:1px solid #263854}.toolbar strong{font-size:15px}.toolbar .actions{display:flex;gap:8px}
+button{border:1px solid #39516f;background:#1a2a42;color:white;padding:9px 13px;border-radius:11px;font-weight:700;cursor:pointer}button.primary{background:linear-gradient(120deg,#13b9d7,#536dff);border:0}
+#canvasWrap{position:relative;background:#080e18;display:flex;justify-content:center;align-items:center;padding:8px}
+canvas{display:block;width:100%;max-width:960px;aspect-ratio:16/9;height:auto;touch-action:none;border-radius:9px;background:#101b2c}
+.hud{display:flex;justify-content:space-between;align-items:center;padding:10px 15px;color:#c6d5e8;font-size:13px;gap:10px;flex-wrap:wrap}
+#hint{color:var(--cyan)}.mobile{display:none;justify-content:center;gap:10px;padding:10px;background:#101a2b}.mobile button{min-width:65px;font-size:18px;touch-action:none}
+footer{text-align:center;color:#71849f;font-size:12px;padding:24px}
+@media(max-width:600px){header{padding-top:15px}.hero{padding:17px}.games{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.game{min-height:100px;padding:12px}.mobile{display:flex}.toolbar{padding:10px}.toolbar strong{font-size:13px}}
+</style></head>
 <body>
-<header class="topbar">
-  <div class="container nav">
-    <a class="brand" href="#home">
-      <span class="brand-mark">A</span>
-      <span>AMIN NIKAEE<small>CROSSFIT • PERFORMANCE</small></span>
-    </a>
-    <nav class="navlinks" id="navlinks">
-      <a href="#home">خانه</a><a href="#about">مربی</a><a href="#calculator">محاسبه درصد</a><a href="#gallery">فضای تمرین</a><a href="#contact">تماس</a><a href="#account">حساب کاربری</a>
-    </nav>
-    <a class="btn btn-red" href="tel:+989104738711">تماس با مربی</a>
-    <button class="menu-toggle" id="menuToggle" aria-label="باز کردن منو">☰</button>
-  </div>
-</header>
-
+<header><div><div class="logo">CLASS <span>ARCADE</span> 20</div><div class="tag">۲۰ چالش دوبعدی برای رقابت دوستانه 🏆</div></div><div class="tag">نسخه وب · موبایل و کامپیوتر</div></header>
 <main>
-<section class="hero" id="home">
-  <div class="container hero-content">
-    <div class="eyebrow">TRAIN HARD • MOVE BETTER</div>
-    <h1>قدرتت را<br><span>بساز.</span> محدودیتت را<br>جابه‌جا کن.</h1>
-    <p>به دنیای تمرین حرفه‌ای کراس‌فیت خوش آمدی؛ جایی برای پیشرفت واقعی، ثبت رکوردها و ساختن نسخه قوی‌تر خودت.</p>
-    <div class="hero-actions">
-      <a class="btn btn-red" href="#account">ورود ورزشکاران ←</a>
-      <a class="btn btn-outline" href="#about">آشنایی با مربی</a>
-    </div>
-    <div class="hero-stats">
-      <div class="stat"><strong>STRENGTH</strong><span>قدرت و توان</span></div>
-      <div class="stat"><strong>ENDURANCE</strong><span>استقامت و آمادگی</span></div>
-      <div class="stat"><strong>PROGRESS</strong><span>پیشرفت قابل اندازه‌گیری</span></div>
-    </div>
-  </div>
+<section class="hero"><div><h1>وقت رکورد زدنه! 🎮</h1><p>یک بازی انتخاب کن، مهارتت رو ثابت کن و رکوردت رو ثبت کن.</p></div><div class="stats"><div class="stat"><b>۲۰</b><small>بازی</small></div><div class="stat"><b id="totalScore">۰</b><small>بهترین رکوردها</small></div><div class="stat"><b>∞</b><small>تلاش مجدد</small></div></div></section>
+<div class="section-title"><h2>انتخاب بازی</h2><span>برای شروع روی کارت بزن</span></div>
+<section class="games" id="games"></section>
+<section id="stage">
+ <div class="toolbar"><strong id="gameTitle">بازی</strong><div class="actions"><button id="restart">شروع دوباره ↻</button><button id="back">بازگشت ✕</button></div></div>
+ <div id="canvasWrap"><canvas id="game" width="960" height="540"></canvas></div>
+ <div class="hud"><span>امتیاز: <b id="score">۰</b> · رکورد: <b id="best">۰</b></span><span id="hint">برای شروع کلیک کن یا کلید بزن</span></div>
+ <div class="mobile" id="mobileControls"><button data-key="ArrowLeft">◀</button><button data-key="Space">●</button><button data-key="ArrowRight">▶</button></div>
 </section>
-
-<section class="section" id="about">
-  <div class="container about-wrap">
-    <div class="about-image"><div class="about-tag">AMIN NIKAEE • COACH</div></div>
-    <div>
-      <div class="kicker">ABOUT THE COACH</div>
-      <h2 style="font-size:clamp(30px,4vw,44px);line-height:1.35;margin:10px 0">تمرین هدفمند،<br>پیشرفت مداوم.</h2>
-      <p style="color:var(--muted)">در Amin Nikaee CrossFit تمرین‌ها با هدف افزایش قدرت، مهارت، استقامت و بهبود عملکرد ورزشی دنبال می‌شوند. برنامه‌ها و رکوردها در پنل اختصاصی هر ورزشکار ثبت می‌شوند تا مسیر پیشرفت قابل پیگیری باشد.</p>
-      <ul class="checks">
-        <li>برنامه تمرینی اختصاصی و هفتگی</li>
-        <li>ثبت و بررسی رکوردهای ورزشی</li>
-        <li>پیگیری روند پیشرفت هر ورزشکار</li>
-        <li>سطح‌بندی قابل تنظیم توسط مربی</li>
-      </ul>
-      <a class="btn btn-red" href="tel:+989104738711">تماس با امین نیکایی</a>
-    </div>
-  </div>
-</section>
-
-<section class="section" style="background:#101014" id="features">
-  <div class="container">
-    <div class="section-head"><div><div class="kicker">TRAINING SYSTEM</div><h2>همه‌چیز برای پیشرفت</h2></div><p>ابزارهای ساده و کاربردی برای اینکه تمرین، برنامه و رکوردهایت همیشه منظم و در دسترس باشند.</p></div>
-    <div class="grid grid-3">
-      <div class="card"><div class="feature-icon">％</div><h3>ماشین‌حساب درصد رکورد</h3><p>درصد وزنه تمرینی را نسبت به رکورد اصلی در چند ثانیه محاسبه کن.</p></div>
-      <div class="card"><div class="feature-icon">▤</div><h3>برنامه اختصاصی</h3><p>برنامه روزانه و هفتگی مخصوص هر ورزشکار در حساب کاربری ذخیره می‌شود.</p></div>
-      <div class="card"><div class="feature-icon">↗</div><h3>پیگیری رکوردها</h3><p>رکورد حرکات را ثبت کن و تغییرات عملکردت را در طول زمان ببین.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="section" id="calculator">
-  <div class="container">
-    <div class="section-head"><div><div class="kicker">PERCENT CALCULATOR</div><h2>ماشین‌حساب درصد رکورد</h2></div><p>وزنه تمرینی را وارد کن تا درصد آن نسبت به رکورد اصلی محاسبه شود.</p></div>
-    <div class="calc">
-      <div class="form-grid">
-        <div class="field"><label for="maxLift">رکورد اصلی (کیلوگرم)</label><input id="maxLift" type="number" min="0.01" step="0.5" placeholder="مثلاً 100"></div>
-        <div class="field"><label for="trainingLift">وزنه تمرینی (کیلوگرم)</label><input id="trainingLift" type="number" min="0" step="0.5" placeholder="مثلاً 90"></div>
-      </div>
-      <button class="btn btn-red" style="width:100%" id="calculateBtn">محاسبه درصد</button>
-      <div class="result"><strong id="calcResult">—</strong><span id="calcCaption">درصد رکورد اینجا نمایش داده می‌شود</span></div>
-    </div>
-  </div>
-</section>
-
-<section class="section" id="gallery">
-  <div class="container">
-    <div class="section-head"><div><div class="kicker">THE GYM</div><h2>قدرت در حرکت است</h2></div><p>تمرکز، تلاش و استمرار؛ هر جلسه یک قدم رو به جلو.</p></div>
-    <div class="gallery"><div></div><div></div><div></div><div></div></div>
-  </div>
-</section>
-
-<section class="section" id="contact">
-  <div class="container">
-    <div class="contact-band">
-      <div><h2>آماده شروعی؟</h2><p>برای اطلاعات بیشتر و هماهنگی با مربی تماس بگیر.</p></div>
-      <a class="btn" href="tel:+989104738711">تماس: 0910 473 8711</a>
-    </div>
-    <div class="grid grid-2" style="margin-top:22px">
-      <div class="card">
-        <div class="info-line"><div class="feature-icon">☎</div><div><b>تماس با مربی</b><a href="tel:+989104738711" style="color:var(--red2);direction:ltr;display:inline-block">0910 473 8711</a><span>امین نیکایی</span></div></div>
-      </div>
-      <div class="card">
-        <div class="info-line"><div class="feature-icon">⌖</div><div><b>آدرس باشگاه</b><span>بلوار آیت، آیت ۱۶، دومین کوچه سمت چپ، سوله سمت راست.</span></div></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section panel-section" id="account">
-  <div class="container">
-    <div class="section-head"><div><div class="kicker">ATHLETE PORTAL</div><h2>ورود به حساب کاربری</h2></div><p>ورزشکاران و مربی از این قسمت وارد پنل اختصاصی خود می‌شوند.</p></div>
-    <div id="authArea" class="card auth-card">
-      <div class="auth-switch">
-        <button class="btn btn-red" id="showLogin">ورود</button>
-        <button class="btn btn-dark" id="showRegister">ثبت‌نام ورزشکار</button>
-      </div>
-      <form id="loginForm">
-        <div class="field"><label for="loginEmail">ایمیل</label><input id="loginEmail" type="email" autocomplete="email" required placeholder="name@example.com"></div>
-        <div class="field"><label for="loginPassword">رمز عبور</label><input id="loginPassword" type="password" autocomplete="current-password" required minlength="6"></div>
-        <button class="btn btn-red" style="width:100%" type="submit">ورود به حساب</button>
-        <button class="btn btn-dark" style="width:100%;margin-top:8px" type="button" id="resetPassword">بازیابی رمز عبور</button>
-      </form>
-      <form id="registerForm" class="hidden">
-        <div class="field"><label for="registerName">نام و نام خانوادگی</label><input id="registerName" required maxlength="60" placeholder="نام ورزشکار"></div>
-        <div class="field"><label for="registerEmail">ایمیل</label><input id="registerEmail" type="email" required autocomplete="email" placeholder="name@example.com"></div>
-        <div class="field"><label for="registerPassword">رمز عبور (حداقل ۶ کاراکتر)</label><input id="registerPassword" type="password" required minlength="6" autocomplete="new-password"></div>
-        <button class="btn btn-red" style="width:100%" type="submit">ساخت حساب ورزشکار</button>
-      </form>
-      <div id="authMessage" class="notice hidden"></div>
-      <p class="small-muted">اطلاعات حساب و رکوردها فقط برای صاحب حساب و مربی مجاز قابل مشاهده است.</p>
-    </div>
-
-    <div id="dashboard" class="hidden">
-      <div class="panel-box">
-        <div class="panel-title"><div><div class="kicker">YOUR ACCOUNT</div><h3 id="welcomeName">پنل کاربری</h3><span id="accountEmail" class="small-muted"></span></div><button class="btn btn-dark btn-small" id="logoutBtn">خروج از حساب</button></div>
-      </div>
-
-      <div id="athletePanel" class="hidden">
-        <div class="grid grid-2">
-          <div class="panel-box">
-            <h3>وزن بدن</h3>
-            <p class="small-muted">وزن بدن برای محاسبه نسبت رکورد به وزن بدن استفاده می‌شود.</p>
-            <div class="field"><label for="myBodyweight">وزن بدن (کیلوگرم)</label><input id="myBodyweight" type="number" min="1" max="400" step="0.1" placeholder="مثلاً 75"></div>
-            <button class="btn btn-red btn-small" id="saveBodyweight">ذخیره وزن بدن</button>
-            <div id="bodyweightMessage" class="notice hidden"></div>
-          </div>
-          <div class="panel-box">
-            <h3>ثبت رکورد جدید</h3>
-            <form id="athleteRecordForm">
-              <div class="field"><label for="athleteExercise">حرکت</label><select id="athleteExercise" required></select></div>
-              <div class="field"><label id="athleteRecordLabel" for="athleteRecordWeight">رکورد (کیلوگرم)</label><input id="athleteRecordWeight" type="number" min="0" step="0.5" required></div>
-              <div class="field"><label for="athleteRecordDate">تاریخ رکورد</label><input id="athleteRecordDate" type="date" required></div>
-              <div class="field"><label for="athleteRecordNote">توضیح (اختیاری)</label><input id="athleteRecordNote" maxlength="150" placeholder="مثلاً رکورد تمرین"></div>
-              <button class="btn btn-red btn-small" type="submit">ثبت رکورد</button>
-            </form>
-            <div id="athleteRecordMessage" class="notice hidden"></div>
-          </div>
-        </div>
-        <div class="panel-box">
-          <div class="panel-title"><h3>برنامه‌های تمرینی من</h3></div>
-          <div id="myPrograms" class="empty">هنوز برنامه‌ای برای حساب تو ثبت نشده است.</div>
-        </div>
-        <div class="panel-box">
-          <div class="panel-title"><h3>رکوردهای شخصی من</h3></div>
-          <div class="table-wrap"><table><thead><tr><th>حرکت</th><th>رکورد</th><th>درصد از بهترین رکورد</th><th>نسبت به وزن بدن</th><th>سطح</th><th>تاریخ</th></tr></thead><tbody id="myRecords"></tbody></table></div>
-          <div id="myRecordsEmpty" class="empty">هنوز رکوردی ثبت نکرده‌ای.</div>
-        </div>
-        <div class="panel-box">
-          <div class="panel-title"><h3>روند تغییر رکورد</h3></div>
-          <div class="field"><label for="progressExercise">انتخاب حرکت</label><select id="progressExercise"></select></div>
-          <canvas id="progressChart"></canvas>
-          <p class="small-muted">نمودار بر اساس رکوردهای ثبت‌شده و تاریخ آن‌ها رسم می‌شود.</p>
-        </div>
-      </div>
-
-      <div id="coachPanel" class="hidden">
-        <div class="notice success">دسترسی مربی فعال است. تغییرات برنامه‌ها، حرکات و معیارهای سطح‌بندی در پایگاه داده ذخیره می‌شوند.</div>
-        <div class="panel-box">
-          <div class="panel-title"><h3>مدیریت ورزشکاران</h3></div>
-          <form id="inviteForm" class="form-grid">
-            <div class="field"><label for="inviteName">نام ورزشکار</label><input id="inviteName" required maxlength="60"></div>
-            <div class="field"><label for="inviteEmail">ایمیل ورزشکار</label><input id="inviteEmail" type="email" required></div>
-            <div><button class="btn btn-red btn-small" type="submit">افزودن به فهرست</button></div>
-          </form>
-          <div id="inviteMessage" class="notice hidden"></div>
-          <div class="small-muted">این قسمت ورزشکار را به فهرست دعوت‌ها اضافه می‌کند. ورزشکار باید با همان ایمیل ثبت‌نام کند؛ سپس می‌توانی حسابش را از فهرست حساب‌های ثبت‌نام‌شده انتخاب کنی.</div>
-          <div class="table-wrap" style="margin-top:12px"><table><thead><tr><th>نام دعوت‌شده</th><th>ایمیل</th><th>وضعیت</th><th>عملیات</th></tr></thead><tbody id="inviteRows"></tbody></table></div>
-          <div class="panel-title" style="margin-top:25px"><h3>حساب‌های ثبت‌نام‌شده</h3></div>
-          <div class="field"><label for="coachAthleteSelect">انتخاب ورزشکار برای مدیریت برنامه و رکورد</label><select id="coachAthleteSelect"><option value="">در حال بارگذاری...</option></select></div>
-          <div id="selectedAthleteInfo" class="small-muted"></div>
-        </div>
-        <div class="grid grid-2">
-          <div class="panel-box">
-            <h3>ثبت / ویرایش برنامه تمرینی</h3>
-            <form id="programForm">
-              <div class="field"><label for="programTitle">عنوان برنامه</label><input id="programTitle" required placeholder="مثلاً برنامه قدرتی هفته اول"></div>
-              <div class="form-grid">
-                <div class="field"><label for="programDate">تاریخ</label><input id="programDate" type="date" required></div>
-                <div class="field"><label for="programWeek">هفته</label><input id="programWeek" placeholder="مثلاً هفته اول"></div>
-              </div>
-              <div class="field"><label for="programContent">متن برنامه</label><textarea id="programContent" required placeholder="روز اول: ...&#10;روز دوم: ..."></textarea></div>
-              <div class="actions"><button class="btn btn-red btn-small" type="submit" id="programSubmit">ذخیره برنامه</button><button class="btn btn-dark btn-small hidden" type="button" id="cancelProgramEdit">لغو ویرایش</button></div>
-            </form>
-            <div id="programMessage" class="notice hidden"></div>
-            <div id="coachPrograms" class="empty">ابتدا یک ورزشکار انتخاب کن.</div>
-          </div>
-          <div class="panel-box">
-            <h3>ثبت / ویرایش رکورد ورزشکار</h3>
-            <form id="coachRecordForm">
-              <div class="field"><label for="coachExercise">حرکت</label><select id="coachExercise" required></select></div>
-              <div class="field"><label id="coachRecordLabel" for="coachRecordWeight">رکورد (کیلوگرم)</label><input id="coachRecordWeight" type="number" min="0" step="0.5" required></div>
-              <div class="field"><label for="coachRecordDate">تاریخ</label><input id="coachRecordDate" type="date" required></div>
-              <div class="field"><label for="coachRecordNote">توضیح</label><input id="coachRecordNote" maxlength="150"></div>
-              <div class="actions"><button class="btn btn-red btn-small" type="submit" id="coachRecordSubmit">ثبت رکورد</button><button class="btn btn-dark btn-small hidden" type="button" id="cancelRecordEdit">لغو ویرایش</button></div>
-            </form>
-            <div id="coachRecordMessage" class="notice hidden"></div>
-            <div class="table-wrap" style="margin-top:14px"><table><thead><tr><th>حرکت</th><th>رکورد</th><th>تاریخ</th><th>عملیات</th></tr></thead><tbody id="coachRecords"></tbody></table></div>
-          </div>
-        </div>
-        <div class="grid grid-2">
-          <div class="panel-box">
-            <h3>تعریف حرکت جدید</h3>
-            <form id="exerciseForm">
-              <div class="field"><label for="exerciseName">نام حرکت</label><input id="exerciseName" required maxlength="50" placeholder="مثلاً Clean"></div>
-              <div class="field"><label for="exerciseType">نوع محاسبه</label><select id="exerciseType"><option value="weighted">وزنه‌ای (رکورد ÷ وزن بدن)</option><option value="pullup">بارفیکس (وزن بدن + وزنه اضافه)</option></select></div>
-              <button class="btn btn-red btn-small" type="submit">افزودن حرکت</button>
-            </form>
-            <div id="exerciseMessage" class="notice hidden"></div>
-            <div id="exerciseList" class="small-muted"></div>
-          </div>
-          <div class="panel-box">
-            <h3>تنظیم معیارهای سطح‌بندی</h3>
-            <div class="field"><label for="standardExercise">حرکت</label><select id="standardExercise"></select></div>
-            <p class="small-muted">مقادیر زیر نسبت رکورد به وزن بدن هستند. برای بارفیکس نسبت (وزن بدن + وزنه اضافه) به وزن بدن محاسبه می‌شود.</p>
-            <div class="form-grid">
-              <div class="field"><label for="stdBeginner">مبتدی</label><input id="stdBeginner" type="number" min="0" step="0.05"></div>
-              <div class="field"><label for="stdIntermediate">متوسط</label><input id="stdIntermediate" type="number" min="0" step="0.05"></div>
-              <div class="field"><label for="stdAdvanced">پیشرفته</label><input id="stdAdvanced" type="number" min="0" step="0.05"></div>
-              <div class="field"><label for="stdElite">حرفه‌ای</label><input id="stdElite" type="number" min="0" step="0.05"></div>
-            </div>
-            <button class="btn btn-red btn-small" id="saveStandards" type="button">ذخیره معیارها</button>
-            <div id="standardMessage" class="notice hidden"></div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-</main>
-
-<footer><div class="container footer-inner"><span>© <span id="year"></span> AMIN NIKAEE CROSSFIT</span><span>قدرت • استمرار • پیشرفت</span></div></footer>
-
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</main><footer>CLASS ARCADE 20 · ساخته‌شده با HTML, CSS و JavaScript · رکوردها روی همین مرورگر ذخیره می‌شوند.</footer>
 <script>
-/* ================= FIREBASE CONFIG =================
-   This is the existing Firebase web app configuration.
-   Firebase client config is public by design; database rules protect the data.
-*/
-const firebaseConfig = {
-  apiKey: "AIzaSyD81ZMMuKfQ4msqUHgeoo8MYMXQcnbx0DM",
-  authDomain: "amiral-1390.firebaseapp.com",
-  databaseURL: "https://amiral-1390-default-rtdb.asia-southeast1.firebasedatabase.app",
-  projectId: "amiral-1390",
-  storageBucket: "amiral-1390.firebasestorage.app",
-  messagingSenderId: "992833996810",
-  appId: "1:992833996810:web:371a5cc9779da7457437f3",
-  measurementId: "G-CF5CRGZVRR"
-};
-
-/* بعد از ساخت حساب مربی، UID او را هم در این خط و هم در قوانین دیتابیس قرار بده. */
-const COACH_UID = "PASTE_COACH_UID_HERE";
-
-const DEFAULT_EXERCISES = {
-  deadlift:{name:"Deadlift",type:"weighted"},
-  squat:{name:"Squat",type:"weighted"},
-  bench_press:{name:"Bench Press",type:"weighted"},
-  pull_up:{name:"Pull Up",type:"pullup"}
-};
-const DEFAULT_STANDARDS = {
-  deadlift:{beginner:1.0,intermediate:1.5,advanced:2.0,elite:2.5},
-  squat:{beginner:0.75,intermediate:1.25,advanced:1.75,elite:2.25},
-  bench_press:{beginner:0.5,intermediate:0.9,advanced:1.25,elite:1.75},
-  pull_up:{beginner:1.0,intermediate:1.1,advanced:1.25,elite:1.5}
-};
-
-let auth, db, currentUser=null, isCoach=false;
-let exercises={...DEFAULT_EXERCISES}, standards={...DEFAULT_STANDARDS};
-let athleteRecords={}, coachProfiles={}, selectedAthlete="", selectedPrograms={};
-let editingProgramId=null, editingAthleteRecordId=null, editingCoachRecordId=null;
-let progressChart=null, ownBodyweight=0, coachBodyweight=0;
-let ownRecordRef=null, coachRecordRef=null, programRef=null;
-
-const $=id=>document.getElementById(id);
-const today=()=>new Date().toISOString().slice(0,10);
-$("year").textContent=new Date().getFullYear();
-$("programDate").value=today();
-$("athleteRecordDate").value=today();
-$("coachRecordDate").value=today();
-
-function showMessage(id,msg,type="notice"){
-  const el=$(id); if(!el)return;
-  el.textContent=msg;el.className="notice"+(type==="error"?" error":type==="success"?" success":"");
-  el.classList.remove("hidden");
+const GAMES=[
+["car","🏎️","ماشین‌سواری","فرمان، شتاب و جاخالی"],["football","⚽","فوتبال","شوت دقیق به دروازه"],["basket","🏀","بسکتبال","پرتاب با زاویه مناسب"],["fight","🥊","مبارزه","زمان‌بندی ضربه‌ها"],["pool","🎱","بیلیارد","ضربه و برخورد توپ‌ها"],["pinball","🕹️","پین‌بال","توپ را در بازی نگه دار"],["tennis","🎾","تنیس","توپ را برگردان"],["volley","🏐","والیبال","توپ را از تور عبور بده"],["bowling","🎳","بولینگ","همه پین‌ها را بزن"],["moto","🏍️","موتورسواری","از موانع عبور کن"],["skate","🛹","اسکیت","پرش از مانع‌ها"],["parkour","🏃","پارکور","پرش روی سکوها"],["target","🎯","هدف‌گیری","هدف‌ها را نشانه بگیر"],["hockey","🏒","هاکی","پاک را وارد دروازه کن"],["golf","⛳","گلف","توپ را به پرچم برسان"],["pingpong","🏓","پینگ‌پنگ","رالی سریع"],["platform","🧱","ماجراجویی","سکه جمع کن و بپر"],["plane","✈️","پرواز","از موانع آسمان رد شو"],["chess","♟️","شطرنج سرعتی","خانه‌های درست را انتخاب کن"],["flappy","🐦","Flappy Bird","پرواز کن و از لوله‌ها رد شو"]
+];
+const $=s=>document.querySelector(s), canvas=$("#game"),ctx=canvas.getContext("2d");
+const fa=n=>Math.floor(n).toLocaleString("fa-IR");
+let active=null,raf=0,last=0,keys={},pointer={x:480,y:270,down:false},S={};
+const bestKey=id=>"classArcadeBest_"+id;
+function best(id){return +(localStorage.getItem(bestKey(id))||0)}
+function saveBest(){if(S.score>best(active)){localStorage.setItem(bestKey(active),S.score);$("#best").textContent=fa(S.score);updateTotal()}}
+function updateTotal(){$("#totalScore").textContent=fa(GAMES.reduce((a,g)=>a+best(g[0]),0))}
+function menu(){cancelAnimationFrame(raf);active=null;$("#stage").style.display="none";$("#games").style.display="grid";updateTotal()}
+function openGame(id){active=id;$("#games").style.display="none";$("#stage").style.display="block";$("#gameTitle").textContent=GAMES.find(g=>g[0]===id)[2];reset();$("#hint").textContent=hintFor(id);$("#stage").scrollIntoView({behavior:"smooth",block:"start"});canvas.focus?.()}
+function hintFor(id){return ({flappy:"لمس یا Space برای بال زدن · از لوله‌ها رد شو",car:"← → یا لمس چپ و راست برای تغییر مسیر",target:"روی هدف‌ها کلیک کن یا لمس کن",chess:"خانه روشن‌شده را انتخاب کن",platform:"← → حرکت · Space پرش",default:"با کلیدها یا لمس صفحه بازی کن"})[id]||"با کلیدهای جهت‌دار یا لمس صفحه بازی کن"}
+$("#games").innerHTML=GAMES.map(g=>`<button class="game" data-game="${g[0]}"><span class="emoji">${g[1]}</span><b>${g[2]}</b><small>${g[3]}</small></button>`).join("");
+$("#games").addEventListener("click",e=>{let b=e.target.closest("[data-game]");if(b)openGame(b.dataset.game)});
+$("#back").onclick=menu;$("#restart").onclick=reset;
+window.addEventListener("keydown",e=>{keys[e.code]=true;if(["Space","ArrowUp","ArrowDown","ArrowLeft","ArrowRight"].includes(e.code))e.preventDefault();if(!active)return;if(active==="flappy"&&e.code==="Space")flap();if(active==="chess"&&e.code==="Space")chessPick()});
+window.addEventListener("keyup",e=>keys[e.code]=false);
+canvas.addEventListener("pointermove",e=>{let r=canvas.getBoundingClientRect();pointer.x=(e.clientX-r.left)*960/r.width;pointer.y=(e.clientY-r.top)*540/r.height});
+canvas.addEventListener("pointerdown",e=>{pointer.down=true;canvas.setPointerCapture?.(e.pointerId);if(active==="flappy")flap();else if(active==="target")shoot();else if(active==="chess")chessPick();else if(S.over)reset();else S.tap=true});
+canvas.addEventListener("pointerup",()=>{pointer.down=false;S.tap=false});
+document.querySelectorAll("[data-key]").forEach(b=>{let k=b.dataset.key;b.addEventListener("pointerdown",e=>{e.preventDefault();keys[k]=true;if(active==="flappy")flap()});["pointerup","pointercancel","pointerleave"].forEach(ev=>b.addEventListener(ev,()=>keys[k]=false))});
+function reset(){cancelAnimationFrame(raf);S={score:0,over:false,t:0,started:false,entities:[],particles:[],shake:0,player:{x:170,y:270,vx:0,vy:0,r:17},ball:{x:480,y:270,vx:3,vy:2,r:12},target:{x:700,y:270,r:30},pipes:[],coins:[],obstacles:[],lane:1,shots:5,turn:0,angle:0,power:0,round:0};initGame();$("#score").textContent="۰";$("#best").textContent=fa(best(active));last=performance.now();raf=requestAnimationFrame(loop)}
+function initGame(){let id=active,p=S.player;if(id==="flappy"){p.x=220;p.y=265;p.vy=0;addPipe(650)}if(id==="car"||id==="moto"){S.carX=480;for(let i=0;i<5;i++)S.obstacles.push({x:300+i*210,y:rand(130,410),w:55,h:80})}if(["football","basket","hockey","golf","pool","pingpong","tennis","volley","pinball","bowling"].includes(id)){S.ball={x:250,y:270,vx:0,vy:0,r:id==="pool"?15:13};S.goal={x:825,y:210,w:35,h:130}}if(id==="target"){S.target={x:rand(300,820),y:rand(100,440),r:32}}if(id==="platform"||id==="parkour"||id==="skate"){p.x=100;p.y=400;p.vy=0;S.platforms=[{x:0,y:470,w:960,h:70},{x:240,y:380,w:140,h:18},{x:470,y:300,w:150,h:18},{x:700,y:390,w:150,h:18}];for(let i=0;i<7;i++)S.coins.push({x:240+i*90,y:rand(210,340),got:false})}if(id==="plane"){p.x=180;p.y=270;for(let i=0;i<4;i++)addPipe(600+i*280)}if(id==="chess"){S.chessIndex=0;S.chess=[{x:480,y:270,r:38},{x:300,y:150,r:25},{x:650,y:390,r:25}]}}
+function rand(a,b){return a+Math.random()*(b-a)}
+function addPipe(x){let gap=170,top=rand(65,300);S.pipes.push({x,top,gap,passed:false})}
+function flap(){if(!active||S.over)return;if(!S.started)S.started=true;S.player.vy=-6.8;burst(S.player.x,S.player.y,"#ffe17b",5)}
+function shoot(){if(S.over)return;let t=S.target;if(Math.hypot(pointer.x-t.x,pointer.y-t.y)<t.r){S.score++;burst(t.x,t.y,"#54e5ff",18);S.target={x:rand(180,850),y:rand(90,450),r:rand(20,36)};score()}else{S.shots--;if(S.shots<=0)endGame()}}
+function chessPick(){S.turn++;S.score+=S.turn%2?1:0;score();if(S.turn>=10)endGame()}
+function score(){ $("#score").textContent=fa(S.score);saveBest()}
+function endGame(){S.over=true;saveBest()}
+function burst(x,y,color,n=10){for(let i=0;i<n;i++)S.particles.push({x,y,vx:rand(-3,3),vy:rand(-3,3),life:35,color})}
+function loop(now){if(!active)return;let dt=Math.min((now-last)/16.67,2);last=now;update(dt);draw();raf=requestAnimationFrame(loop)}
+function update(dt){if(S.over)return;S.t+=dt;let id=active,p=S.player,b=S.ball;
+S.particles.forEach(q=>{q.x+=q.vx*dt;q.y+=q.vy*dt;q.life-=dt});S.particles=S.particles.filter(q=>q.life>0);
+if(id==="flappy"){if(!S.started)return;p.vy+=.34*dt;p.y+=p.vy*dt;S.pipes.forEach(q=>{q.x-=3.4*dt;if(!q.passed&&q.x+72<p.x){q.passed=true;S.score++;score()}if(p.x+12>q.x&&p.x-12<q.x+72&&(p.y-12<q.top||p.y+12>q.top+q.gap))endGame()});if(S.pipes.at(-1)?.x<600)addPipe(1030);S.pipes=S.pipes.filter(q=>q.x>-90);if(p.y<0||p.y>540)endGame();return}
+if(id==="car"||id==="moto"){S.carX+=(keys.ArrowRight||keys.KeyD?5:0)*dt;S.carX-=(keys.ArrowLeft||keys.KeyA?5:0)*dt;S.carX=Math.max(280,Math.min(680,S.carX));S.obstacles.forEach(o=>{o.x-=5*dt;if(o.x<180){o.x=1050;o.y=rand(120,420);S.score++;score()}if(Math.abs(o.x-480)<48&&Math.abs(o.y-450)<70&&Math.abs(S.carX-480)<70)endGame()});return}
+if(id==="target")return;
+if(id==="platform"||id==="parkour"||id==="skate"){let speed=id==="skate"?5:4;p.vx=((keys.ArrowRight||keys.KeyD)?speed:0)-((keys.ArrowLeft||keys.KeyA)?speed:0);p.x=Math.max(10,Math.min(930,p.x+p.vx*dt));p.vy+=.45*dt;p.y+=p.vy*dt;if((keys.Space||keys.ArrowUp)&&p.grounded){p.vy=-10;p.grounded=false}p.grounded=false;S.platforms.forEach(o=>{if(p.x>o.x-18&&p.x<o.x+o.w+18&&p.y+18>=o.y&&p.y+18<o.y+20+Math.max(0,p.vy*dt)&&p.vy>=0){p.y=o.y-18;p.vy=0;p.grounded=true}});S.coins.forEach(c=>{if(!c.got&&Math.hypot(c.x-p.x,c.y-p.y)<28){c.got=true;S.score++;score();burst(c.x,c.y,"#ffd166")}});if(p.y>560)endGame();return}
+if(id==="plane"){p.vy+=((keys.ArrowDown?1:0)-(keys.ArrowUp?1:0))*.5*dt;p.vy*=.97;p.y+=p.vy*dt;S.pipes.forEach(q=>{q.x-=4*dt;if(!q.passed&&q.x+72<p.x){q.passed=true;S.score++;score()}if(p.x+20>q.x&&p.x-20<q.x+72&&(p.y<q.top||p.y>q.top+q.gap))endGame()});if(S.pipes.at(-1)?.x<600)addPipe(1120);S.pipes=S.pipes.filter(q=>q.x>-100);if(p.y<0||p.y>540)endGame();return}
+if(["football","basket","hockey","golf","pool","pingpong","tennis","volley","pinball","bowling"].includes(id)){if(!S.started){if(pointer.down||keys.Space){S.started=true;b.vx=(pointer.x-b.x)*.025;b.vy=(pointer.y-b.y)*.025;if(id==="basket"||id==="golf")b.vy=-Math.abs(b.vy)-4}return}
+b.x+=b.vx*dt;b.y+=b.vy*dt;b.vx*=Math.pow(.992,dt);b.vy*=Math.pow(id==="basket"||id==="golf"?.992:.997,dt);if(id==="basket"||id==="golf")b.vy+=.18*dt;if(b.y<b.r||b.y>540-b.r){b.vy*=-.78;b.y=Math.max(b.r,Math.min(540-b.r,b.y))}if(b.x<b.r||b.x>960-b.r){b.vx*=-.8;b.x=Math.max(b.r,Math.min(960-b.r,b.x))}if(Math.abs(b.vx)+Math.abs(b.vy)<.12){if(b.x>770&&b.y>170&&b.y<380){S.score++;score();burst(825,270,"#ffd166",25)}else if(S.started){S.round++;if(S.round>=3)endGame()}S.started=false;b.x=250;b.y=270;b.vx=b.vy=0}return}
+if(id==="fight"){if(keys.Space||keys.KeyJ){if(!S.cool){S.cool=1;S.score++;score();burst(650,270,"#ff4d91",12)}}else S.cool=0;if(S.t>140)endGame();return}
+if(id==="chess"){if(S.turn>=10)endGame();return}
 }
-function hideMessage(id){const el=$(id);if(el)el.classList.add("hidden")}
-function escapeHtml(v){
-  return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function draw(){let id=active;ctx.clearRect(0,0,960,540);let g=ctx.createLinearGradient(0,0,0,540);g.addColorStop(0,"#172b47");g.addColorStop(1,"#08111e");ctx.fillStyle=g;ctx.fillRect(0,0,960,540);
+if(id==="flappy"){ctx.fillStyle="#7bc96f";ctx.fillRect(0,480,960,60);ctx.fillStyle="#b8e986";for(let x=0;x<960;x+=36)ctx.fillRect(x,480,18,5);S.pipes.forEach(q=>{ctx.fillStyle="#39c96b";ctx.fillRect(q.x,0,72,q.top);ctx.fillRect(q.x,q.top+q.gap,72,540);ctx.fillStyle="#239d52";ctx.fillRect(q.x-5,q.top-18,82,18);ctx.fillRect(q.x-5,q.top+q.gap,82,18)});bird(S.player.x,S.player.y);if(!S.started&&!S.over)label("برای پرواز لمس کن",480,130,30);if(S.over)overlay("پایان بازی","برای تلاش دوباره لمس کن");}
+else if(id==="car"||id==="moto"){ctx.fillStyle="#26384a";ctx.fillRect(260,0,440,540);ctx.fillStyle="#dbe8f5";for(let y=-30;y<560;y+=100)ctx.fillRect(475,y+(S.t*8)%100,10,55);S.obstacles.forEach(o=>{ctx.fillStyle="#ff5c69";round(o.x,o.y,55,75,10,true);ctx.fillStyle="#182434";ctx.fillRect(o.x+8,o.y+12,39,20)});ctx.fillStyle=id==="car"?"#4ad8ff":"#ffbd4a";round(S.carX,420,58,100,14,true);ctx.fillStyle="#15273c";ctx.fillRect(S.carX+8,433,42,25);label("مسیر را عوض کن",480,55,22);if(S.over)overlay("تصادف کردی!","برای شروع دوباره لمس کن")}
+else if(["platform","parkour","skate"].includes(id)){S.platforms.forEach(o=>{ctx.fillStyle="#3c9b8a";round(o.x,o.y,o.w,o.h,6,true)});S.coins.forEach(c=>{if(!c.got){ctx.fillStyle="#ffd166";ctx.beginPath();ctx.arc(c.x,c.y,10,0,7);ctx.fill()}});person(S.player.x,S.player.y);label("سکه‌ها را جمع کن",480,55,22);if(S.over)overlay("پایان مسیر","برای شروع دوباره لمس کن")}
+else if(id==="plane"){S.pipes.forEach(q=>{ctx.fillStyle="#39b96b";ctx.fillRect(q.x,0,72,q.top);ctx.fillRect(q.x,q.top+q.gap,72,540)});ctx.fillStyle="#ffcf62";ctx.beginPath();ctx.moveTo(S.player.x-22,S.player.y);ctx.lineTo(S.player.x+25,S.player.y-15);ctx.lineTo(S.player.x+18,S.player.y+15);ctx.fill();if(S.over)overlay("برخورد!","برای تلاش دوباره لمس کن")}
+else if(id==="target"){ctx.fillStyle="#1d3853";ctx.fillRect(0,0,960,540);for(let r=34;r>0;r-=11){ctx.fillStyle=r===34?"#f5f7fb":r===23?"#ff4d91":"#54e5ff";ctx.beginPath();ctx.arc(S.target.x,S.target.y,r,0,7);ctx.fill()}label("هدف‌ها را بزن · شلیک باقی‌مانده: "+S.shots,480,55,22);if(S.over)overlay("تمام شد!","برای بازی دوباره لمس کن")}
+else if(id==="fight"){person(280,370);person(670,370);ctx.fillStyle="#ff4d91";ctx.fillRect(600,280,100,12);label("برای ضربه زدن Space یا لمس کن",480,100,25);label("زمان: "+Math.max(0,Math.ceil(140-S.t)),480,150,18);if(S.over)overlay("راند تمام شد","برای شروع دوباره لمس کن")}
+else if(id==="chess"){ctx.fillStyle="#e5d6b8";for(let y=0;y<8;y++)for(let x=0;x<8;x++){ctx.fillStyle=(x+y)%2?"#536b80":"#d6dfd9";ctx.fillRect(260+x*55,50+y*55,55,55)}ctx.fillStyle="#101b2c";ctx.font="44px serif";ctx.fillText("♞",260+(S.turn%8)*55+8,50+(Math.floor(S.turn/8)%8)*55+44);label("۱۰ حرکت انجام بده · Space یا لمس",480,520,19);if(S.over)overlay("تمام شد!","برای بازی دوباره لمس کن")}
+else{drawSport(id);if(S.over)overlay("پایان راند","برای تلاش دوباره لمس کن");else if(!S.started)label("برای ضربه زدن لمس کن",480,75,24)}
+S.particles.forEach(q=>{ctx.globalAlpha=Math.max(0,q.life/35);ctx.fillStyle=q.color;ctx.fillRect(q.x,q.y,5,5);ctx.globalAlpha=1});
+if(S.over){ctx.fillStyle="#fff";ctx.font="bold 22px system-ui";ctx.textAlign="center";ctx.fillText("امتیاز: "+fa(S.score),480,410)}
 }
-function dateText(v){return v?new Date(v+"T00:00:00").toLocaleDateString("fa-IR"):"—"}
-function levelFor(exerciseId,record,bodyweight){
-  const ex=exercises[exerciseId]||{type:"weighted"};
-  const bw=Number(bodyweight)||0, w=Number(record.weight)||0;
-  if(!bw)return {ratio:null,label:"وزن بدن ثبت نشده",css:""};
-  const ratio=ex.type==="pullup"?(bw+w)/bw:w/bw;
-  const s=standards[exerciseId]||{beginner:1,intermediate:1.5,advanced:2,elite:2.5};
-  let label="مبتدی",css="level-beginner";
-  if(ratio>=Number(s.elite)){label="حرفه‌ای";css="level-elite"}
-  else if(ratio>=Number(s.advanced)){label="پیشرفته";css="level-advanced"}
-  else if(ratio>=Number(s.intermediate)){label="متوسط";css="level-intermediate"}
-  return {ratio,label,css};
-}
-function exerciseName(id){return exercises[id]?.name||id}
-function fillExerciseSelects(){
-  const selects=["athleteExercise","coachExercise","progressExercise","standardExercise"];
-  selects.forEach(id=>{
-    const el=$(id);if(!el)return;
-    const old=el.value;
-    el.innerHTML=Object.entries(exercises).map(([k,v])=>`<option value="${escapeHtml(k)}">${escapeHtml(v.name)}</option>`).join("");
-    if(old&&exercises[old])el.value=old;
-  });
-  updateRecordLabels();
-  renderExerciseList();
-  loadStandardFields();
-}
-function updateRecordLabels(){
-  const a=$("athleteExercise")?.value,c=$("coachExercise")?.value;
-  if($("athleteRecordLabel"))$("athleteRecordLabel").textContent=exercises[a]?.type==="pullup"?"وزنه اضافه در بارفیکس (کیلوگرم)":"رکورد (کیلوگرم)";
-  if($("coachRecordLabel"))$("coachRecordLabel").textContent=exercises[c]?.type==="pullup"?"وزنه اضافه در بارفیکس (کیلوگرم)":"رکورد (کیلوگرم)";
-}
-function renderExerciseList(){
-  if(!$("exerciseList"))return;
-  $("exerciseList").innerHTML=Object.entries(exercises).map(([id,e])=>`<div style="padding:7px 0;border-bottom:1px solid #ffffff12">${escapeHtml(e.name)} <span class="pill">${e.type==="pullup"?"بارفیکس":"وزنه‌ای"}</span> ${isCoach?`<button class="btn btn-dark btn-small" onclick="deleteExercise('${escapeHtml(id)}')">حذف</button>`:""}</div>`).join("");
-}
-function loadStandardFields(){
-  const id=$("standardExercise")?.value;if(!id)return;
-  const s=standards[id]||DEFAULT_STANDARDS[id]||{beginner:1,intermediate:1.5,advanced:2,elite:2.5};
-  $("stdBeginner").value=s.beginner??1;$("stdIntermediate").value=s.intermediate??1.5;
-  $("stdAdvanced").value=s.advanced??2;$("stdElite").value=s.elite??2.5;
-}
-function showAuthMessage(msg,type="notice"){showMessage("authMessage",msg,type)}
-function authError(error){
-  const code=error?.code||"";
-  const map={
-    "auth/invalid-email":"فرمت ایمیل درست نیست.",
-    "auth/user-not-found":"حسابی با این ایمیل پیدا نشد.",
-    "auth/wrong-password":"رمز عبور اشتباه است.",
-    "auth/invalid-credential":"ایمیل یا رمز عبور اشتباه است.",
-    "auth/email-already-in-use":"این ایمیل قبلاً ثبت شده است.",
-    "auth/weak-password":"رمز عبور باید حداقل ۶ کاراکتر باشد.",
-    "auth/network-request-failed":"ارتباط اینترنت یا دسترسی به Firebase برقرار نیست.",
-    "auth/too-many-requests":"تلاش‌های ناموفق زیاد بوده؛ کمی بعد دوباره امتحان کن."
-  };
-  return map[code]||("خطا: "+(error?.message||"عملیات انجام نشد"));
-}
-
-function setupAuth(){
-  firebase.initializeApp(firebaseConfig);
-  auth=firebase.auth();db=firebase.database();
-  auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(()=>{});
-  auth.onAuthStateChanged(async user=>{
-    currentUser=user;
-    if(!user){
-      $("authArea").classList.remove("hidden");$("dashboard").classList.add("hidden");
-      $("coachPanel").classList.add("hidden");$("athletePanel").classList.add("hidden");
-      return;
-    }
-    isCoach=COACH_UID!=="PASTE_COACH_UID_HERE"&&user.uid===COACH_UID;
-    $("authArea").classList.add("hidden");$("dashboard").classList.remove("hidden");
-    $("welcomeName").textContent=isCoach?"پنل مربی — Amin Nikaee":"پنل ورزشکار";
-    $("accountEmail").textContent=user.email||"";
-    $("coachPanel").classList.toggle("hidden",!isCoach);
-    $("athletePanel").classList.toggle("hidden",isCoach);
-    await loadExercisesAndStandards();
-    if(isCoach){startCoachPanel()}else{startAthletePanel()}
-  });
-}
-async function loadExercisesAndStandards(){
-  try{
-    const [eSnap,sSnap]=await Promise.all([db.ref("exercises").once("value"),db.ref("standards").once("value")]);
-    exercises={...DEFAULT_EXERCISES,...(eSnap.val()||{})};
-    standards={...DEFAULT_STANDARDS,...(sSnap.val()||{})};
-  }catch(err){console.error(err)}
-  fillExerciseSelects();
-}
-
-$("showLogin").onclick=()=>{$("loginForm").classList.remove("hidden");$("registerForm").classList.add("hidden");$("showLogin").className="btn btn-red";$("showRegister").className="btn btn-dark"};
-$("showRegister").onclick=()=>{$("registerForm").classList.remove("hidden");$("loginForm").classList.add("hidden");$("showRegister").className="btn btn-red";$("showLogin").className="btn btn-dark"};
-$("loginForm").addEventListener("submit",async e=>{
-  e.preventDefault();hideMessage("authMessage");
-  try{await auth.signInWithEmailAndPassword($("loginEmail").value.trim(),$("loginPassword").value)}
-  catch(err){showAuthMessage(authError(err),"error")}
-});
-$("registerForm").addEventListener("submit",async e=>{
-  e.preventDefault();hideMessage("authMessage");
-  const name=$("registerName").value.trim(),email=$("registerEmail").value.trim();
-  try{
-    const cred=await auth.createUserWithEmailAndPassword(email,$("registerPassword").value);
-    await db.ref("profiles/"+cred.user.uid).set({name,email,createdAt:Date.now()});
-    showAuthMessage("حساب ساخته شد. خوش آمدی!","success");
-  }catch(err){showAuthMessage(authError(err),"error")}
-});
-$("resetPassword").onclick=async()=>{
-  const email=$("loginEmail").value.trim();
-  if(!email){showAuthMessage("ابتدا ایمیل خود را وارد کن.");return}
-  try{await auth.sendPasswordResetEmail(email);showAuthMessage("لینک بازیابی رمز عبور به ایمیل ارسال شد.","success")}
-  catch(err){showAuthMessage(authError(err),"error")}
-};
-$("logoutBtn").onclick=()=>auth.signOut();
-
-function startAthletePanel(){
-  db.ref("profiles/"+currentUser.uid).once("value").then(s=>{
-    const p=s.val()||{};
-    $("welcomeName").textContent="سلام "+(p.name||"ورزشکار")+" 👋";
-  });
-  db.ref("bodyweights/"+currentUser.uid).on("value",s=>{
-    ownBodyweight=Number(s.val()?.weight)||0;$("myBodyweight").value=ownBodyweight||"";
-    renderOwnRecords();
-  });
-  if(ownRecordRef)ownRecordRef.off();
-  ownRecordRef=db.ref("records/"+currentUser.uid);
-  ownRecordRef.on("value",s=>{
-    athleteRecords=s.val()||{};renderOwnRecords();renderProgress();
-  });
-  if(programRef)programRef.off();
-  programRef=db.ref("programs/"+currentUser.uid);
-  programRef.on("value",s=>renderPrograms(s.val()||{},"myPrograms",false));
-}
-$("saveBodyweight").onclick=async()=>{
-  const w=Number($("myBodyweight").value);
-  if(!(w>0&&w<400)){showMessage("bodyweightMessage","وزن بدن معتبر وارد کن.","error");return}
-  try{await db.ref("bodyweights/"+currentUser.uid).set({weight:w,updatedAt:Date.now()});showMessage("bodyweightMessage","وزن بدن ذخیره شد.","success")}
-  catch(e){showMessage("bodyweightMessage",authError(e),"error")}
-};
-$("athleteExercise").onchange=updateRecordLabels;
-$("coachExercise").onchange=updateRecordLabels;
-$("athleteRecordForm").addEventListener("submit",async e=>{
-  e.preventDefault();
-  const id=$("athleteExercise").value;
-  const item={weight:Number($("athleteRecordWeight").value),date:$("athleteRecordDate").value,note:$("athleteRecordNote").value.trim(),updatedAt:Date.now()};
-  if(!(item.weight>=0)||!item.date)return;
-  try{await db.ref("records/"+currentUser.uid).push(item);$("athleteRecordForm").reset();$("athleteRecordDate").value=today();showMessage("athleteRecordMessage","رکورد با موفقیت ثبت شد.","success")}
-  catch(err){showMessage("athleteRecordMessage",authError(err),"error")}
-});
-function renderOwnRecords(){
-  const rows=[];
-  Object.entries(athleteRecords||{}).forEach(([exId,items])=>{
-    const best=Math.max(0,...Object.values(items||{}).map(r=>Number(r.weight)||0));
-    Object.entries(items||{}).forEach(([key,r])=>{
-      const l=levelFor(exId,r,ownBodyweight);
-      const pct=best>0?(Number(r.weight)||0)/best*100:0;
-      rows.push({exId,key,...r,level:l,pct});
-    });
-  });
-  rows.sort((a,b)=>(b.date||"").localeCompare(a.date||""));
-  $("myRecords").innerHTML=rows.map(r=>`<tr><td>${escapeHtml(exerciseName(r.exId))}</td><td>${Number(r.weight).toLocaleString("fa-IR")} kg ${exercises[r.exId]?.type==="pullup"?"(وزنه اضافه)":""}</td><td>${r.pct.toLocaleString("fa-IR",{maximumFractionDigits:1})}٪</td><td>${r.level.ratio===null?"—":r.level.ratio.toFixed(2)+"×"}</td><td><span class="pill ${r.level.css}">${r.level.label}</span></td><td>${dateText(r.date)}</td></tr>`).join("");
-  $("myRecordsEmpty").classList.toggle("hidden",rows.length>0);
-}
-function renderPrograms(data,target,coachMode){
-  const el=$(target);if(!el)return;
-  const list=Object.entries(data||{}).sort((a,b)=>(b[1].date||"").localeCompare(a[1].date||""));
-  if(!list.length){el.innerHTML='<div class="empty">هنوز برنامه‌ای ثبت نشده است.</div>';return}
-  el.innerHTML=list.map(([id,p])=>`<div class="card" style="margin:10px 0;padding:17px"><div class="panel-title"><div><b>${escapeHtml(p.title||"برنامه تمرینی")}</b><div class="small-muted">${dateText(p.date)} ${p.week?" • "+escapeHtml(p.week):""}</div></div>${coachMode?`<div class="actions"><button class="btn btn-dark btn-small" onclick="editProgram('${id}')">ویرایش</button><button class="btn btn-dark btn-small" onclick="removeProgram('${id}')">حذف</button></div>`:""}</div><div style="white-space:pre-wrap;color:#ddd;font-size:13px">${escapeHtml(p.content||"")}</div></div>`).join("");
-}
-function renderProgress(){
-  const exId=$("progressExercise")?.value;if(!exId)return;
-  const items=Object.values(athleteRecords[exId]||{}).filter(r=>r.date&&Number.isFinite(Number(r.weight))).sort((a,b)=>a.date.localeCompare(b.date));
-  const canvas=$("progressChart");if(!canvas)return;
-  if(progressChart){progressChart.destroy();progressChart=null}
-  if(!window.Chart||!items.length)return;
-  progressChart=new Chart(canvas,{type:"line",data:{labels:items.map(r=>dateText(r.date)),datasets:[{label:exerciseName(exId)+" (kg)",data:items.map(r=>Number(r.weight)),borderColor:"#ed3344",backgroundColor:"#ed334433",tension:.25,fill:true}]},options:{responsive:true,plugins:{legend:{labels:{color:"#eee"}}},scales:{x:{ticks:{color:"#aaa"},grid:{color:"#ffffff10"}},y:{ticks:{color:"#aaa"},grid:{color:"#ffffff10"}}}}});
-}
-$("progressExercise").onchange=renderProgress;
-
-function startCoachPanel(){
-  db.ref("profiles").on("value",s=>{
-    coachProfiles=s.val()||{};
-    const entries=Object.entries(coachProfiles).filter(([uid])=>uid!==COACH_UID);
-    const select=$("coachAthleteSelect"),old=select.value;
-    select.innerHTML='<option value="">انتخاب ورزشکار...</option>'+entries.map(([uid,p])=>`<option value="${escapeHtml(uid)}">${escapeHtml(p.name||p.email||uid)} — ${escapeHtml(p.email||"")}</option>`).join("");
-    if(old&&coachProfiles[old])select.value=old;
-    if(select.value){selectedAthlete=select.value;loadSelectedAthlete()}
-  });
-  db.ref("athleteInvites").on("value",s=>renderInvites(s.val()||{}));
-  $("coachAthleteSelect").onchange=()=>{
-    selectedAthlete=$("coachAthleteSelect").value;
-    resetProgramEdit();resetCoachRecordEdit();
-    loadSelectedAthlete();
-  };
-  db.ref("exercises").on("value",s=>{
-    exercises={...DEFAULT_EXERCISES,...(s.val()||{})};fillExerciseSelects();
-  });
-  db.ref("standards").on("value",s=>{
-    standards={...DEFAULT_STANDARDS,...(s.val()||{})};loadStandardFields();
-  });
-}
-function renderInvites(data){
-  const invites=Object.entries(data||{});
-  $("inviteRows").innerHTML=invites.map(([id,v])=>{
-    const matched=Object.entries(coachProfiles).find(([uid,p])=>String(p.email||"").toLowerCase()===String(v.email||"").toLowerCase());
-    return `<tr><td>${escapeHtml(v.name)}</td><td>${escapeHtml(v.email)}</td><td>${matched?"حساب ثبت‌نام کرده":"در انتظار ثبت‌نام"}</td><td><button class="btn btn-dark btn-small" onclick="deleteInvite('${id}')">حذف</button>${matched?` <button class="btn btn-red btn-small" onclick="chooseAthlete('${matched[0]}')">انتخاب حساب</button>`:""}</td></tr>`;
-  }).join("");
-  if(!invites.length)$("inviteRows").innerHTML='<tr><td colspan="4" class="empty">فهرست دعوت‌ها خالی است.</td></tr>';
-}
-window.deleteInvite=async id=>{if(confirm("این دعوت حذف شود؟"))await db.ref("athleteInvites/"+id).remove()};
-window.chooseAthlete=uid=>{$("coachAthleteSelect").value=uid;selectedAthlete=uid;loadSelectedAthlete();$("coachAthleteSelect").scrollIntoView({behavior:"smooth",block:"center"})};
-$("inviteForm").addEventListener("submit",async e=>{
-  e.preventDefault();
-  if(!isCoach)return;
-  const name=$("inviteName").value.trim(),email=$("inviteEmail").value.trim().toLowerCase();
-  try{await db.ref("athleteInvites").push({name,email,createdAt:Date.now()});$("inviteForm").reset();showMessage("inviteMessage","ورزشکار به فهرست دعوت‌ها اضافه شد.","success")}
-  catch(err){alert(authError(err))}
-});
-function loadSelectedAthlete(){
-  if(!selectedAthlete){$("selectedAthleteInfo").textContent="";$("coachPrograms").innerHTML='<div class="empty">ابتدا یک ورزشکار انتخاب کن.</div>';$("coachRecords").innerHTML="";return}
-  const p=coachProfiles[selectedAthlete]||{};
-  $("selectedAthleteInfo").textContent="انتخاب‌شده: "+(p.name||"ورزشکار")+" • "+(p.email||"");
-  if(coachRecordRef)coachRecordRef.off();
-  coachRecordRef=db.ref("records/"+selectedAthlete);
-  coachRecordRef.on("value",s=>{athleteRecords=s.val()||{};renderCoachRecords()});
-  db.ref("bodyweights/"+selectedAthlete).once("value").then(s=>{
-    coachBodyweight=Number(s.val()?.weight)||0;
-    $("selectedAthleteInfo").textContent+=" • وزن بدن: "+(coachBodyweight?coachBodyweight+" kg":"ثبت نشده");
-    renderCoachRecords();
-  });
-  if(programRef)programRef.off();
-  programRef=db.ref("programs/"+selectedAthlete);
-  programRef.on("value",s=>{selectedPrograms=s.val()||{};renderPrograms(selectedPrograms,"coachPrograms",true)});
-}
-function renderCoachRecords(){
-  const rows=[];
-  Object.entries(athleteRecords||{}).forEach(([exId,items])=>Object.entries(items||{}).forEach(([key,r])=>rows.push({exId,key,...r})));
-  rows.sort((a,b)=>(b.date||"").localeCompare(a.date||""));
-  $("coachRecords").innerHTML=rows.map(r=>`<tr><td>${escapeHtml(exerciseName(r.exId))}</td><td>${Number(r.weight).toLocaleString("fa-IR")} kg</td><td>${dateText(r.date)}</td><td><div class="actions"><button class="btn btn-dark btn-small" onclick="editCoachRecord('${r.exId}','${r.key}')">ویرایش</button><button class="btn btn-dark btn-small" onclick="removeCoachRecord('${r.exId}','${r.key}')">حذف</button></div></td></tr>`).join("");
-  if(!rows.length)$("coachRecords").innerHTML='<tr><td colspan="4" class="empty">برای این ورزشکار رکوردی ثبت نشده است.</td></tr>';
-}
-$("programForm").addEventListener("submit",async e=>{
-  e.preventDefault();if(!selectedAthlete){showMessage("programMessage","ابتدا ورزشکار را انتخاب کن.","error");return}
-  const data={title:$("programTitle").value.trim(),date:$("programDate").value,week:$("programWeek").value.trim(),content:$("programContent").value.trim(),updatedAt:Date.now()};
-  try{
-    if(editingProgramId)await db.ref(`programs/${selectedAthlete}/${editingProgramId}`).update(data);
-    else await db.ref("programs/"+selectedAthlete).push({...data,createdAt:Date.now()});
-    resetProgramEdit();showMessage("programMessage","برنامه ذخیره شد.","success");
-  }catch(err){showMessage("programMessage",authError(err),"error")}
-});
-window.editProgram=id=>{
-  const p=selectedPrograms[id];if(!p)return;
-  editingProgramId=id;$("programTitle").value=p.title||"";$("programDate").value=p.date||today();
-  $("programWeek").value=p.week||"";$("programContent").value=p.content||"";
-  $("programSubmit").textContent="ذخیره ویرایش";$("cancelProgramEdit").classList.remove("hidden");
-  $("programForm").scrollIntoView({behavior:"smooth",block:"center"});
-};
-window.removeProgram=async id=>{if(!selectedAthlete||!confirm("این برنامه حذف شود؟"))return;await db.ref(`programs/${selectedAthlete}/${id}`).remove()};
-function resetProgramEdit(){
-  editingProgramId=null;$("programForm").reset();$("programDate").value=today();
-  $("programSubmit").textContent="ذخیره برنامه";$("cancelProgramEdit").classList.add("hidden");
-}
-$("cancelProgramEdit").onclick=resetProgramEdit;
-
-$("coachRecordForm").addEventListener("submit",async e=>{
-  e.preventDefault();if(!selectedAthlete){showMessage("coachRecordMessage","ابتدا ورزشکار را انتخاب کن.","error");return}
-  const exId=$("coachExercise").value;
-  const data={weight:Number($("coachRecordWeight").value),date:$("coachRecordDate").value,note:$("coachRecordNote").value.trim(),updatedAt:Date.now()};
-  try{
-    if(editingCoachRecordId)await db.ref(`records/${selectedAthlete}/${editingCoachRecordId.exId}/${editingCoachRecordId.key}`).update(data);
-    else await db.ref(`records/${selectedAthlete}/${exId}`).push({...data,createdAt:Date.now()});
-    resetCoachRecordEdit();showMessage("coachRecordMessage","رکورد ذخیره شد.","success");
-  }catch(err){showMessage("coachRecordMessage",authError(err),"error")}
-});
-window.editCoachRecord=(exId,key)=>{
-  const r=athleteRecords?.[exId]?.[key];if(!r)return;
-  editingCoachRecordId={exId,key};$("coachExercise").value=exId;updateRecordLabels();
-  $("coachRecordWeight").value=r.weight;$("coachRecordDate").value=r.date||today();$("coachRecordNote").value=r.note||"";
-  $("coachRecordSubmit").textContent="ذخیره ویرایش";$("cancelRecordEdit").classList.remove("hidden");
-  $("coachRecordForm").scrollIntoView({behavior:"smooth",block:"center"});
-};
-window.removeCoachRecord=async(exId,key)=>{if(!selectedAthlete||!confirm("این رکورد حذف شود؟"))return;await db.ref(`records/${selectedAthlete}/${exId}/${key}`).remove()};
-function resetCoachRecordEdit(){
-  editingCoachRecordId=null;$("coachRecordForm").reset();$("coachRecordDate").value=today();
-  $("coachRecordSubmit").textContent="ثبت رکورد";$("cancelRecordEdit").classList.add("hidden");updateRecordLabels();
-}
-$("cancelRecordEdit").onclick=resetCoachRecordEdit;
-
-$("exerciseForm").addEventListener("submit",async e=>{
-  e.preventDefault();const name=$("exerciseName").value.trim(),type=$("exerciseType").value;
-  if(!name)return;
-  const key="ex_"+Date.now().toString(36);
-  try{
-    await db.ref("exercises/"+key).set({name,type});
-    const defaults=type==="pullup"?{beginner:1,intermediate:1.1,advanced:1.25,elite:1.5}:{beginner:1,intermediate:1.5,advanced:2,elite:2.5};
-    await db.ref("standards/"+key).set(defaults);
-    $("exerciseForm").reset();showMessage("exerciseMessage","حرکت جدید اضافه شد.","success");
-  }catch(err){showMessage("exerciseMessage",authError(err),"error")}
-});
-window.deleteExercise=async id=>{
-  if(Object.keys(DEFAULT_EXERCISES).includes(id)){alert("حرکات پیش‌فرض حذف نمی‌شوند.");return}
-  if(!confirm("حرکت حذف شود؟ رکوردهای قبلی آن باقی می‌مانند."))return;
-  await db.ref("exercises/"+id).remove();
-};
-$("standardExercise").onchange=loadStandardFields;
-$("saveStandards").onclick=async()=>{
-  const id=$("standardExercise").value;
-  const vals={beginner:Number($("stdBeginner").value),intermediate:Number($("stdIntermediate").value),advanced:Number($("stdAdvanced").value),elite:Number($("stdElite").value)};
-  if(!id||Object.values(vals).some(v=>!Number.isFinite(v)||v<0)||!(vals.beginner<=vals.intermediate&&vals.intermediate<=vals.advanced&&vals.advanced<=vals.elite)){
-    showMessage("standardMessage","مقادیر باید معتبر و به ترتیب صعودی باشند.","error");return;
-  }
-  try{await db.ref("standards/"+id).set(vals);showMessage("standardMessage","معیارهای سطح‌بندی ذخیره شد.","success")}
-  catch(err){showMessage("standardMessage",authError(err),"error")}
-};
-
-$("calculateBtn").onclick=()=>{
-  const max=Number($("maxLift").value),training=Number($("trainingLift").value);
-  if(!(max>0)||!(training>=0)){
-    $("calcResult").textContent="—";$("calcCaption").textContent="لطفاً هر دو مقدار معتبر را وارد کن.";return;
-  }
-  const pct=training/max*100;
-  $("calcResult").textContent=pct.toLocaleString("fa-IR",{maximumFractionDigits:2})+"٪";
-  $("calcCaption").textContent=training+" کیلوگرم از رکورد "+max+" کیلوگرم";
-};
-$("menuToggle").onclick=()=>$("navlinks").classList.toggle("open");
-document.querySelectorAll("#navlinks a").forEach(a=>a.addEventListener("click",()=>$("navlinks").classList.remove("open")));
-
-try{setupAuth()}catch(err){
-  console.error(err);
-  $("authArea").classList.remove("hidden");
-  showAuthMessage("راه‌اندازی Firebase انجام نشد. تنظیمات پروژه و اتصال اینترنت را بررسی کن.","error");
-}
-</script>
-</body>
-</html>
+function drawSport(id){ctx.fillStyle="#237c68";ctx.fillRect(35,35,890,470);ctx.strokeStyle="#d8f4e9";ctx.lineWidth=4;ctx.strokeRect(55,55,850,430);ctx.beginPath();ctx.moveTo(480,55);ctx.lineTo(480,485);ctx.stroke();ctx.beginPath();ctx.arc(480,270,80,0,7);ctx.stroke();ctx.fillStyle="#fff";ctx.fillRect(850,205,15,130);ctx.fillStyle="#ffdc72";ctx.beginPath();ctx.arc(S.ball.x,S.ball.y,S.ball.r,0,7);ctx.fill();if(id==="basket"){ctx.strokeStyle="#ff9d4d";ctx.lineWidth=7;ctx.beginPath();ctx.arc(850,210,35,0,Math.PI);ctx.stroke()}if(id==="pool"){for(let i=0;i<6;i++){ctx.fillStyle=["#ff4d91","#f5e56b","#54e5ff","#fff","#ff9c4a","#9a80ff"][i];ctx.beginPath();ctx.arc(600+(i%3)*25,230+Math.floor(i/3)*25,12,0,7);ctx.fill()}}if(id==="bowling"){for(let i=0;i<6;i++){ctx.fillStyle="#fff";ctx.beginPath();ctx.arc(780+(i%3)*23,220+Math.floor(i/3)*25,9,0,7);ctx.fill()}}label(id==="football"?"دروازه را هدف بگیر":id==="basket"?"توپ را داخل حلقه بینداز":id==="bowling"?"پین‌ها را بزن":"توپ را به هدف برسان",480,25,20)}
+function bird(x,y){ctx.fillStyle="#ffd166";ctx.beginPath();ctx.ellipse(x,y,20,15,0,0,7);ctx.fill();ctx.fillStyle="#fff";ctx.beginPath();ctx.arc(x+8,y-6,6,0,7);ctx.fill();ctx.fillStyle="#111";ctx.beginPath();ctx.arc(x+10,y-6,2,0,7);ctx.fill();ctx.fillStyle="#ff874d";ctx.beginPath();ctx.moveTo(x+17,y);ctx.lineTo(x+31,y+4);ctx.lineTo(x+17,y+8);ctx.fill();ctx.fillStyle="#e6a93c";ctx.beginPath();ctx.ellipse(x-5,y+5,9,5,-.4,0,7);ctx.fill()}
+function person(x,y){ctx.fillStyle="#f1c49b";ctx.beginPath();ctx.arc(x,y-48,17,0,7);ctx.fill();ctx.fillStyle="#55d9f4";round(x-20,y-30,40,65,10,true);ctx.strokeStyle="#f1c49b";ctx.lineWidth=10;ctx.beginPath();ctx.moveTo(x-12,y+25);ctx.lineTo(x-22,y+65);ctx.moveTo(x+12,y+25);ctx.lineTo(x+22,y+65);ctx.stroke()}
+function round(x,y,w,h,r,fill){ctx.beginPath();ctx.roundRect(x,y,w,h,r);if(fill)ctx.fill()}
+function label(t,x,y,size){ctx.fillStyle="#fff";ctx.font="bold "+size+"px system-ui";ctx.textAlign="center";ctx.shadowColor="#000";ctx.shadowBlur=6;ctx.fillText(t,x,y);ctx.shadowBlur=0}
+function overlay(a,b){ctx.fillStyle="#020712b8";ctx.fillRect(0,0,960,540);label(a,480,245,42);label(b,480,295,21)}
+updateTotal();menu();
+</script></body></html>'''
+p.write_text(html, encoding="utf-8")
+print(f"Created {p} ({p.stat().st_size} bytes)")
